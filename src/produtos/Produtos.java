@@ -5,18 +5,32 @@ import java.util.*;
 
 
     public class Produtos {
-        protected static List<Produtos> listaProdutos = new ArrayList<>();
+
+    /**
+     *
+     */
+    protected static List<Produtos> listaProdutos = new ArrayList<>();
     
         private String nome;
         private float preco;
         private int id;
         private String tipo;
+        private String caminhoImagem;
 
-        public Produtos(String nome, float preco, int id, String tipo) {
+    /**
+     *
+     * @param nome
+     * @param preco
+     * @param id
+     * @param tipo
+     * @param caminhoImagem
+     */
+    public Produtos(String nome, float preco, int id, String tipo,String caminhoImagem) {
             this.nome = nome;
             this.preco = preco;
             this.id = id;
             this.tipo = tipo;
+            this.caminhoImagem = caminhoImagem;
             listaProdutos.add(this);
         }
 
@@ -40,6 +54,10 @@ import java.util.*;
         return tipo;
     }
 
+    public String getCaminhoImagem() {
+        return caminhoImagem;
+    }
+
     public void setNome(String nome) {
         this.nome = nome;
     }
@@ -59,13 +77,54 @@ import java.util.*;
         
         for (Produtos produto : listaProdutos) {
             System.out.println("ID: " + produto.getId() + 
-                             "Tipo: " + produto.getTipo() + 
-                             "Nome: " + produto.getNome() + 
-                             "Preço: R$" + produto.getPreco());
+                             "\nTipo: " + produto.getTipo() + 
+                             "\nNome: " + produto.getNome() + 
+                             "\nPreco: R$" + produto.getPreco() +
+                             "Imagem: " + produto.getCaminhoImagem() + "\n");
         }
         
         System.out.println("=================================");
     }
-        
+    
+    public static Produtos buscarPorId(int id) {
+        for (Produtos produto : listaProdutos){
+            if (produto.getId() == id) {
+                return produto;
+            }
+        }
+        return null; 
     }
+    
+    public static String validarExistenciaID(int id) {
+        if (buscarPorId(id) != null) {
+            return "Já existe um produto com este ID!";
+        }
+     
+        if (id <= 0) {
+            return "ID deve ser maior que zero!";
+        }
+        return null;
+    }
+        
+        public static boolean removerProduto(int id) {
+        Iterator<Produtos> iterator = listaProdutos.iterator();
+        
+        while (iterator.hasNext()) {
+            
+            Produtos produto = iterator.next();
+            if (produto.getId() == id) {
+                iterator.remove(); 
+                
+                return true;    
+            }
+        }
+        
+        return false;
+    } 
+        
+        
+}
+    
+    
+    
 
